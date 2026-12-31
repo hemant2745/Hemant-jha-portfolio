@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-inter: "Inter Variable";
+  --font-space-grotesk: "Space Grotesk Variable";
+  --font-jetbrains-mono: "JetBrains Mono Variable";
+}
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #0f172a;
+    color-scheme: light;
+  }
+
+  html.dark {
+    background-color: #06090f;
+    color: #f1f5f9;
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(217, 119, 6, 0.18);
+    color: #0f172a;
+  }
+
+  html.dark ::selection {
+    background-color: rgba(245, 158, 11, 0.28);
+    color: #ffffff;
+  }
+}
+
+/* Subtle executive studio grid */
+.studio-grid-light {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+html.dark .studio-grid-light {
+  background-color: #06090f;
+  background-image:
+    linear-gradient(to right, rgba(245, 158, 11, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.pro-card {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.pro-card:hover {
+  border-color: rgba(217, 119, 6, 0.35);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06), 0 16px 32px -16px rgba(180, 83, 9, 0.12);
+}
+
+html.dark .pro-card {
+  background-color: rgba(12, 19, 34, 0.84);
+  backdrop-filter: blur(14px);
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 16px 36px -18px rgba(0, 0, 0, 0.75);
+}
+
+html.dark .pro-card:hover {
+  border-color: rgba(245, 158, 11, 0.42);
+  box-shadow: 0 8px 28px -12px rgba(245, 158, 11, 0.16);
+}
+
+.glass-drawer {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(217, 119, 6, 0.28);
+  box-shadow: 0 20px 44px -18px rgba(15, 23, 42, 0.14);
+}
+
+html.dark .glass-drawer {
+  background: rgba(10, 16, 29, 0.86);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  box-shadow: 0 24px 52px -18px rgba(0, 0, 0, 0.85);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #06090f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #1e293b;
+}
